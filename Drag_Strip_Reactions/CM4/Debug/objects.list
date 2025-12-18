@@ -1,0 +1,5 @@
+"./Src/main.o"
+"./Src/rsc_table.o"
+"./Src/syscalls.o"
+"./Src/sysmem.o"
+"./Startup/startup_stm32mp157facx.o"

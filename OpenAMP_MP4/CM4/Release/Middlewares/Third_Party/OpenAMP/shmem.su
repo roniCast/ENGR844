@@ -1,0 +1,2 @@
+/home/roni/STM32CubeIDE/workspace_1.19.0/OpenAMP_MP4/Middlewares/Third_Party/OpenAMP/libmetal/lib/shmem.c:18:5:metal_shmem_register_generic	16	static
+/home/roni/STM32CubeIDE/workspace_1.19.0/OpenAMP_MP4/Middlewares/Third_Party/OpenAMP/libmetal/lib/shmem.c:31:5:metal_shmem_open_generic	32	static

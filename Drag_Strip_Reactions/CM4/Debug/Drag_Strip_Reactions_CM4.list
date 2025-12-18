@@ -1,0 +1,247 @@
+
+Drag_Strip_Reactions_CM4.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000398  00000000  00000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000000fc  10000000  10000000  00002000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  100000fc  100000fc  00003044  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  100000fc  100000fc  00003044  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  100000fc  100000fc  00003044  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  100000fc  100000fc  00003044  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  100000fc  100000fc  000020fc  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  10000100  10000100  00002100  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000000  10020000  10020044  00003044  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .resource_table 00000044  10020000  10020000  00003000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+ 10 .bss          0000001c  10020044  10020044  00003044  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000600  10020060  10020060  00003044  2**0
+                  ALLOC
+ 12 .ARM.attributes 00000030  00000000  00000000  00003044  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   000001c6  00000000  00000000  00003074  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 000000e6  00000000  00000000  0000323a  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 00000060  00000000  00000000  00003320  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 0000002c  00000000  00000000  00003380  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  00000fbd  00000000  00000000  000033ac  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   00000416  00000000  00000000  00004369  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    00003d88  00000000  00000000  0000477f  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .comment      00000043  00000000  00000000  00008507  2**0
+                  CONTENTS, READONLY
+ 21 .debug_frame  00000054  00000000  00000000  0000854c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .debug_line_str 0000006c  00000000  00000000  000085a0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+10000000 <__do_global_dtors_aux>:
+10000000:	b510      	push	{r4, lr}
+10000002:	4c05      	ldr	r4, [pc, #20]	@ (10000018 <__do_global_dtors_aux+0x18>)
+10000004:	7823      	ldrb	r3, [r4, #0]
+10000006:	b933      	cbnz	r3, 10000016 <__do_global_dtors_aux+0x16>
+10000008:	4b04      	ldr	r3, [pc, #16]	@ (1000001c <__do_global_dtors_aux+0x1c>)
+1000000a:	b113      	cbz	r3, 10000012 <__do_global_dtors_aux+0x12>
+1000000c:	4804      	ldr	r0, [pc, #16]	@ (10000020 <__do_global_dtors_aux+0x20>)
+1000000e:	f3af 8000 	nop.w
+10000012:	2301      	movs	r3, #1
+10000014:	7023      	strb	r3, [r4, #0]
+10000016:	bd10      	pop	{r4, pc}
+10000018:	10020044 	.word	0x10020044
+1000001c:	00000000 	.word	0x00000000
+10000020:	100000e4 	.word	0x100000e4
+
+10000024 <frame_dummy>:
+10000024:	b508      	push	{r3, lr}
+10000026:	4b03      	ldr	r3, [pc, #12]	@ (10000034 <frame_dummy+0x10>)
+10000028:	b11b      	cbz	r3, 10000032 <frame_dummy+0xe>
+1000002a:	4903      	ldr	r1, [pc, #12]	@ (10000038 <frame_dummy+0x14>)
+1000002c:	4803      	ldr	r0, [pc, #12]	@ (1000003c <frame_dummy+0x18>)
+1000002e:	f3af 8000 	nop.w
+10000032:	bd08      	pop	{r3, pc}
+10000034:	00000000 	.word	0x00000000
+10000038:	10020048 	.word	0x10020048
+1000003c:	100000e4 	.word	0x100000e4
+
+10000040 <main>:
+#if !defined(__SOFT_FP__) && defined(__ARM_FP)
+  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+#endif
+
+int main(void)
+{
+10000040:	b480      	push	{r7}
+10000042:	af00      	add	r7, sp, #0
+    /* Loop forever */
+	for(;;);
+10000044:	bf00      	nop
+10000046:	e7fd      	b.n	10000044 <main+0x4>
+
+10000048 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+10000048:	480d      	ldr	r0, [pc, #52]	@ (10000080 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+1000004a:	4685      	mov	sp, r0
+/* Call the clock system intitialization function.*/
+  bl  SystemInit
+1000004c:	f3af 8000 	nop.w
+
+/* Copy the data segment initializers from flash to SRAM */
+  movs	r1, #0
+10000050:	2100      	movs	r1, #0
+  b	LoopCopyDataInit
+10000052:	e003      	b.n	1000005c <LoopCopyDataInit>
+
+10000054 <CopyDataInit>:
+
+CopyDataInit:
+	ldr	r3, =_sidata
+10000054:	4b0b      	ldr	r3, [pc, #44]	@ (10000084 <LoopForever+0x6>)
+	ldr	r3, [r3, r1]
+10000056:	585b      	ldr	r3, [r3, r1]
+	str	r3, [r0, r1]
+10000058:	5043      	str	r3, [r0, r1]
+	adds	r1, r1, #4
+1000005a:	3104      	adds	r1, #4
+
+1000005c <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+	ldr	r0, =_sdata
+1000005c:	480a      	ldr	r0, [pc, #40]	@ (10000088 <LoopForever+0xa>)
+	ldr	r3, =_edata
+1000005e:	4b0b      	ldr	r3, [pc, #44]	@ (1000008c <LoopForever+0xe>)
+	adds	r2, r0, r1
+10000060:	1842      	adds	r2, r0, r1
+	cmp	r2, r3
+10000062:	429a      	cmp	r2, r3
+	bcc	CopyDataInit
+10000064:	d3f6      	bcc.n	10000054 <CopyDataInit>
+	ldr	r2, =_sbss
+10000066:	4a0a      	ldr	r2, [pc, #40]	@ (10000090 <LoopForever+0x12>)
+	b	LoopFillZerobss
+10000068:	e002      	b.n	10000070 <LoopFillZerobss>
+
+1000006a <FillZerobss>:
+/* Zero fill the bss segment. */
+FillZerobss:
+	movs r3, #0
+1000006a:	2300      	movs	r3, #0
+ 	str  r3, [r2]
+1000006c:	6013      	str	r3, [r2, #0]
+	adds r2, r2, #4
+1000006e:	3204      	adds	r2, #4
+
+10000070 <LoopFillZerobss>:
+
+LoopFillZerobss:
+	ldr	r3, = _ebss
+10000070:	4b08      	ldr	r3, [pc, #32]	@ (10000094 <LoopForever+0x16>)
+	cmp	r2, r3
+10000072:	429a      	cmp	r2, r3
+	bcc	FillZerobss
+10000074:	d3f9      	bcc.n	1000006a <FillZerobss>
+
+/* Call static constructors */
+    bl __libc_init_array
+10000076:	f000 f811 	bl	1000009c <__libc_init_array>
+/* Call the application's entry point.*/
+	bl	main
+1000007a:	f7ff ffe1 	bl	10000040 <main>
+
+1000007e <LoopForever>:
+
+LoopForever:
+    b LoopForever
+1000007e:	e7fe      	b.n	1000007e <LoopForever>
+  ldr   r0, =_estack
+10000080:	10040000 	.word	0x10040000
+	ldr	r3, =_sidata
+10000084:	10000104 	.word	0x10000104
+	ldr	r0, =_sdata
+10000088:	10020000 	.word	0x10020000
+	ldr	r3, =_edata
+1000008c:	10020000 	.word	0x10020000
+	ldr	r2, =_sbss
+10000090:	10020044 	.word	0x10020044
+	ldr	r3, = _ebss
+10000094:	10020060 	.word	0x10020060
+
+10000098 <ADC1_IRQHandler>:
+ * @retval : None
+*/
+    .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+10000098:	e7fe      	b.n	10000098 <ADC1_IRQHandler>
+	...
+
+1000009c <__libc_init_array>:
+1000009c:	b570      	push	{r4, r5, r6, lr}
+1000009e:	4d0d      	ldr	r5, [pc, #52]	@ (100000d4 <__libc_init_array+0x38>)
+100000a0:	4c0d      	ldr	r4, [pc, #52]	@ (100000d8 <__libc_init_array+0x3c>)
+100000a2:	1b64      	subs	r4, r4, r5
+100000a4:	10a4      	asrs	r4, r4, #2
+100000a6:	2600      	movs	r6, #0
+100000a8:	42a6      	cmp	r6, r4
+100000aa:	d109      	bne.n	100000c0 <__libc_init_array+0x24>
+100000ac:	4d0b      	ldr	r5, [pc, #44]	@ (100000dc <__libc_init_array+0x40>)
+100000ae:	4c0c      	ldr	r4, [pc, #48]	@ (100000e0 <__libc_init_array+0x44>)
+100000b0:	f000 f818 	bl	100000e4 <_init>
+100000b4:	1b64      	subs	r4, r4, r5
+100000b6:	10a4      	asrs	r4, r4, #2
+100000b8:	2600      	movs	r6, #0
+100000ba:	42a6      	cmp	r6, r4
+100000bc:	d105      	bne.n	100000ca <__libc_init_array+0x2e>
+100000be:	bd70      	pop	{r4, r5, r6, pc}
+100000c0:	f855 3b04 	ldr.w	r3, [r5], #4
+100000c4:	4798      	blx	r3
+100000c6:	3601      	adds	r6, #1
+100000c8:	e7ee      	b.n	100000a8 <__libc_init_array+0xc>
+100000ca:	f855 3b04 	ldr.w	r3, [r5], #4
+100000ce:	4798      	blx	r3
+100000d0:	3601      	adds	r6, #1
+100000d2:	e7f2      	b.n	100000ba <__libc_init_array+0x1e>
+100000d4:	100000fc 	.word	0x100000fc
+100000d8:	100000fc 	.word	0x100000fc
+100000dc:	100000fc 	.word	0x100000fc
+100000e0:	10000100 	.word	0x10000100
+
+100000e4 <_init>:
+100000e4:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+100000e6:	bf00      	nop
+100000e8:	bcf8      	pop	{r3, r4, r5, r6, r7}
+100000ea:	bc08      	pop	{r3}
+100000ec:	469e      	mov	lr, r3
+100000ee:	4770      	bx	lr
+
+100000f0 <_fini>:
+100000f0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+100000f2:	bf00      	nop
+100000f4:	bcf8      	pop	{r3, r4, r5, r6, r7}
+100000f6:	bc08      	pop	{r3}
+100000f8:	469e      	mov	lr, r3
+100000fa:	4770      	bx	lr

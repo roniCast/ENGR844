@@ -1,0 +1,4 @@
+/home/roni/STM32CubeIDE/workspace_1.19.0/OpenAMP_MP4/Middlewares/Third_Party/OpenAMP/libmetal/lib/io.c:12:6:metal_io_init	3
+/home/roni/STM32CubeIDE/workspace_1.19.0/OpenAMP_MP4/Middlewares/Third_Party/OpenAMP/libmetal/lib/io.c:35:5:metal_io_block_read	10
+/home/roni/STM32CubeIDE/workspace_1.19.0/OpenAMP_MP4/Middlewares/Third_Party/OpenAMP/libmetal/lib/io.c:72:5:metal_io_block_write	10
+/home/roni/STM32CubeIDE/workspace_1.19.0/OpenAMP_MP4/Middlewares/Third_Party/OpenAMP/libmetal/lib/io.c:109:5:metal_io_block_set	10
